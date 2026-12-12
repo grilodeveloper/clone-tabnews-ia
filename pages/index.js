@@ -24,7 +24,7 @@ export default function Home() {
     <main>
       <Confetti recycle={false} numberOfPieces={400} />
 
-      <h1>Projeto em Construção</h1>
+      <h1>Projeto em Manutenção</h1>
       <p>
         Estudando AI com Filipe Deschamps para melhor performance e
         produtividade em programação
