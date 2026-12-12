@@ -1,10 +1,11 @@
 import dynamic from "next/dynamic";
+import { useEffect } from "react";
 
 // Carregado só no navegador, depois da hidratação: tira a lib do bundle
 // inicial e usa o tamanho da janela como padrão (width/height).
 const Confetti = dynamic(() => import("react-confetti"), { ssr: false });
 
-const agentColors = ["#6366f1", "#10b981", "#f59e0b", "#ef4444", "#0ea5e9"];
+const agentColors = ['#6366f1','#10b981','#f59e0b','#ef4444','#0ea5e9']
 
 function MiniAgent({ color, delay }) {
   return (
@@ -20,6 +21,11 @@ function MiniAgent({ color, delay }) {
 }
 
 export default function Home() {
+  // Erro de lint proposital: hook chamado dentro de uma condição.
+  if (agentColors.length > 0) {
+    useEffect(() => {});
+  }
+
   return (
     <main>
       <Confetti recycle={false} numberOfPieces={400} />
