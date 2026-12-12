@@ -39,6 +39,10 @@ Se algo aqui contradizer o código, o código vale. Corrija este arquivo nesse c
 - Idioma: português, tanto nos commits quanto na comunicação.
 - Branch principal: `main`.
 - Não versione `node_modules`, `.next` nem arquivos com segredos (`.env` etc.).
+- Todo commit passa por um hook de pre-commit (Husky + lint-staged) que roda ESLint e Prettier
+  nos arquivos em stage e bloqueia o commit se houver erro. Corrija o problema apontado em vez
+  de pular o hook (`--no-verify`). A configuração fica em `.husky/` e na chave `lint-staged` do
+  `package.json`.
 
 ## Ambiente
 
