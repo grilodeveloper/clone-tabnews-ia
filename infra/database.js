@@ -17,7 +17,7 @@ async function query(queryObject) {
   }
 }
 
-const database = {   
+const database = {
   query,
 };
 
