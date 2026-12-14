@@ -16,4 +16,9 @@ jobs:
 
       - run: npm ci
 
+      - name: Sobe o banco de dados
+        run: |
+          docker compose -f infra/compose.yaml up -d
+          until docker exec postgres-dev pg_isready -h localhost; do sleep 1; done
+
       - run: npm test

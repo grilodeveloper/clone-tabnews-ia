@@ -6,6 +6,9 @@ const BASE_URL = `http://localhost:${PORT}`;
 // Sobe o build de produção (feito antes pelo script "test") numa porta
 // própria, para não colidir com o "npm run dev" na 3000.
 export default async function setup(project) {
+  // O "next start" só lê os .env de produção; o banco local está no .env.development.
+  process.loadEnvFile(".env.development");
+
   const server = spawn("npx", ["next", "start", "-p", String(PORT)], {
     stdio: "inherit",
     detached: true,
