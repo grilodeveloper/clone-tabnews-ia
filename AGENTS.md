@@ -33,6 +33,8 @@ Se algo aqui contradizer o código, o código vale. Corrija este arquivo nesse c
 - **Siga o que já existe:** antes de criar algo, veja como o código atual resolve problemas
   parecidos e mantenha o mesmo padrão.
 - **Verifique antes de concluir:** rode o projeto e confirme que a mudança funciona.
+- **Toda rota tem teste E2E:** cada rota precisa de um teste end-to-end que acessa o servidor e o
+  banco de dados de verdade (sem mocks). Os testes rodam com `npm test`, com o banco no ar.
 
 ## Convenções
 
